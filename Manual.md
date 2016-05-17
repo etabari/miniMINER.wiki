@@ -31,11 +31,26 @@ The input file must be in FASTA format. The software functions in the following 
 * -n	Construct and output the NJ tree for the input alignment (does not calculate PSZ scores).
 * -a	Construct and output the NJ trees for each alignment window (does not calculate PSZ scores).
 
-The -t option defines an acceptable gap threshold. Any column with a gap percentage higher than the specified integer is ignored, meaning they are treated as if they do not exist. The default -t threshold is 50%, which is what we normally suggest. 
+The `-t` option defines an acceptable gap threshold. Any column with a gap percentage higher than the specified integer is ignored, meaning they are treated as if they do not exist. The default `-t` threshold is 50%, which is what we normally suggest. 
 
-The -w option defines the window width. If not explicitly stated, the default width is 5. 
+The `-w` option defines the window width. If not explicitly stated, the default width is 5. 
 
-The -k option uses the Kimura substitution model in construction of the NJ trees (used ONLY in conjunction with the -n or -a options). This option should only be used when using miniMINER to construct NJ trees from an alignment of nucleic acid sequences. WARNING: MINER does not do a very good job of predicting functional regions within nucleic acid data.
+The `-k` option uses the Kimura substitution model in construction of the NJ trees (used ONLY in conjunction with the `-n` or `-a` options). This option should only be used when using miniMINER to construct NJ trees from an alignment of nucleic acid sequences. WARNING: MINER does not do a very good job of predicting functional regions within nucleic acid data.
 
 The -s option is used to output windowed alignment files (used in conjunction with the -a option).
 
+
+# An Example
+
+A sample input file, Sample.seq, is included within this distribution of miniMINER. The sample input includes 70 triosephosphate isomerase sequences. The alignment has a length of 306 positions, 166 of which are without gaps. The default usage for the files provided in this distribution, would be:
+
+    java -jar miniminer-1.2.0.jar -m -t Sample.seq
+
+* `-m` 	Creates the PM score file for trees, trees are built in memory. 
+* `-t`	Columns with more than 50% (default) gaps are ignored.
+
+The output of which will be three files:
+* _Sample.seq.scores.z.txt_ – A 2-column text file providing PSZ vs. window number output.
+* _Sample.seq.scores.txt_ – A 2-column text file providing the raw partition metric scores vs. window number output.
+* _Sample.seq.masked_ – The actual ‘masked’ alignment file that was considered by miniMINER. Note that the number of windows in the above two files is `m – (w-1)`, where `m` is the masked alignment length and `w` is the window width.
+
