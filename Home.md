@@ -5,7 +5,7 @@ Welcome to the miniMINER wiki!
 Phylogenetic motifs (PMs) predict protein functional site predictions from sequence alignments. Their predictive power has been demonstrated in many investigations, especially as applied to ligand-binding and active site regions. 
 The software miniMINER is a streamlined and self-contained tool for PM identification.
 
-Read more about the [Algorithm](Algorithm)
+Read more about the [Algorithms](Algorithms)
 
 # A common miniMINER run
 
