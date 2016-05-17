@@ -1,9 +1,3 @@
-# THE MINER AND miniMINER ALGORITHMS
-
-MINER is algorithm to identify protein functional sites from an input multiple sequence alignment, especially ligand-binding and active site regions. The algorithm windows an input alignment, and then compares the phylogenetic similarity of each window to the original alignment using a modified partition metric algorithm. A phylogenetic similarity score (PSZ) quantifies how similar each window is to the alignment; more negative scores indicate greater similarity. All overlapping windows scoring past a PSZ threshold, which can be automatically determined, are grouped into a phylogenetic motif (PM). An online webMINER implementation of the algorithm is available, which also includes a number of data visualization tools.
-
-For high-throughput applications, we have developed miniMINER. Unlike the original algorithm described above, miniMINER does not actually identify PMs. Meaning, it does not group overlapping windows scoring past the PSZ threshold into a single PM. Rather, miniMINER simply outputs a PSZ score for each window of an input alignment. After miniMINER is complete, the user can define a PSZ threshold and group into PMs manually. Alternately, the full range of thresholds using a receiver operating characteristic or similar statistic can be analyzed. To do so, the user must map the output from window-space to alignment position-space. We have found that the most accurate and simple way to do this to assign each alignment position the PSZ score for the window centered on it; as such, window width should be an odd number. The only problem with this approach is that the extreme N- and C-terminal ends of the alignment are not considered, but this is generally acceptable as they are rarely associated with ligand-binding and/or active site regions. In addition, miniMINER has all of the NJ tree-building functionality of ClustalW, so it can also be used to as a simple tree-building tool.
-
 
 # Java
 
