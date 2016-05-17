@@ -5,6 +5,8 @@ Welcome to the miniMINER wiki!
 Phylogenetic motifs (PMs) predict protein functional site predictions from sequence alignments. Their predictive power has been demonstrated in many investigations, especially as applied to ligand-binding and active site regions. 
 The software miniMINER is a streamlined and self-contained tool for PM identification.
 
+Read more about the [Algorithm](Algorithm)
+
 # A common miniMINER run
 
 The most common use of iniMINER is to calculate phylogenetic similarity scores (PSZ) that quantify phylogenetic similarity; more negative scores indicate greater similarity. miniMINER outputs a PSZ score for each window of an input alignment using the following syntax:
