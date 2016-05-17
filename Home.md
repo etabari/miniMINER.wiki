@@ -11,7 +11,7 @@ The most common use of iniMINER is to calculate phylogenetic similarity scores (
 
     java -jar miniminer-1.2.0.jar -m [options] inputfile
 
-The options are described fully within the user’s [manual]. Note that webMINER, which includes several data visualization options, can be accessed at: [here](http://coit-apple01.uncc.edu/MINER).
+The options are described fully within the user’s [Manual](Manual). Note that webMINER, which includes several data visualization options, can be accessed at: [here](http://coit-apple01.uncc.edu/MINER).
 
 # References
 * La D, utch B, Livesay DR (2005). Predicting protein functional sites with phylogenetic motifs. Proteins, 58:309-320.
