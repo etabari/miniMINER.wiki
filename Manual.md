@@ -48,3 +48,38 @@ The output of which will be three files:
 * _Sample.seq.scores.txt_ – A 2-column text file providing the raw partition metric scores vs. window number output.
 * _Sample.seq.masked_ – The actual ‘masked’ alignment file that was considered by miniMINER. Note that the number of windows in the above two files is `m – (w-1)`, where `m` is the masked alignment length and `w` is the window width.
 
+
+# Alternate Usage
+
+    java -jar miniminer-1.2.0.jar -m -t10 Sample.seq
+
+
+* `-m`	Creates the PM score file for trees, trees are built in memory.
+* `-t10`	Columns with more than (not equal to) 10% gaps are ignored.
+
+The output is the same three files as above.
+
+
+    java -jar miniminer-1.2.0.jar -a -s -t0 -w10 Sample.seq
+
+
+* `-a`	Outputs all of the NJ trees in the current directory.
+* `-s`	Outputs all the alignment window (.seq) files in a test folder.
+* `-t0`	Columns with even a single gap are ignored.
+* `-w10`	Window width is 10 alignment positions.
+
+This option generates 315 files of three types:
+Sample.seq.xxx.nj – NJ tree for alignment window xxx (there are 157 of these…one for each window).
+Sample.seq.xxx.seq – FASTA file for alignment window xxx (there are also 157 of these).
+Sample.seq.masked – The actual ‘masked’ alignment file that was considered by miniMINER.
+
+
+    java -jar miniminer-1.2.0.jar -n Sample.seq
+
+
+* `-n`	Creates the NJ tree files in a test folder, but nothing else is done. Meaning, in this application miniMINER is simply used as a NJ tree-building program.
+
+This option generates only one output file, Sample.seq.nj, which is the NJ tree constructed on the whole alignment input.
+
+
+
