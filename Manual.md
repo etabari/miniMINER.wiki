@@ -1,6 +1,6 @@
 # Usage
 
-The miniMINER software is a console application that will work on any operating system with Java SE 6 installed. We have included a number of usage options within miniMINER, which allows the user to use it to calculate PSZ scores or to construct neighbor joining (NJ) phylogenetic trees. The command line syntax to run miniMINER is: 
+The miniMINER software is a console application that will work on any operating system with Java SE 6 or later installed. We have included a number of usage options within miniMINER, which allows the user to use it to calculate PSZ scores or to construct neighbor joining (NJ) phylogenetic trees. The command line syntax to run miniMINER is: 
 
     java -jar miniminer-1.2.0.jar (-m|-n|-a) [-tX] [-wX] [-k] [-s] inputfile
 
