@@ -1,18 +1,3 @@
-
-# Java
-
-For machines running Windows, Solaris or LINUX: In order for miniMINER to work, you must have Java Development Kit (JDK) 6 installed on your computer. JDK 6 (Java version 1.6.x) is likely already installed on your computer, but if not, can be downloaded from: http://www.java.com/en/download/index.jsp. 
-
-For Mac’s: If you have OS X Snow Leopard (10.6) running on your machine, miniMINER should run fine. If you are running OS X Leopard (10.5) or earlier, your machine will likely default to Java version 1.5.x, leading to the error message shown. Never fear, Java 1.6 is likely already installed on your computer. The default path to Java version 1.6 is:
-    /System/Library/Frameworks/JavaVM.framework/Versions/1.6/Commands/java
-If version 1.6 is not installed on your machine, you must install it. The above link for Windows, Solaris and LINUX machines will not work for updating Mac’s because Apple supplies its own version of Java via the Software Update functionality (within the Apple menu). If your Mac software updates are current, version 1.6 should be installed. But if not, you download it manually from Apple at the URL below. Yet, you will still have to explicitly include the above path to use it. We recommend making a simple alias in your .bashrc file to avoid having to type the full path each time.
-[http://support.apple.com/kb/DL972](http://support.apple.com/kb/DL972)
-
-If you are working on a large dataset and experiencing OutOfMemoryError, you can expand the amount of memory assigned to Java Virtual Machine using –Xmx switch. For instance, you should include –Xmx1024M right after -jar to make java use 1GB of memory then your Java command will look like:
-
-    java -jar -Xmx1024M  miniminer-1.2.0.jar [arguments]
-
-
 # Usage
 
 The miniMINER software is a console application that will work on any operating system with Java SE 6 installed. We have included a number of usage options within miniMINER, which allows the user to use it to calculate PSZ scores or to construct neighbor joining (NJ) phylogenetic trees. The command line syntax to run miniMINER is: 
@@ -34,11 +19,19 @@ The `-k` option uses the Kimura substitution model in construction of the NJ tre
 The -s option is used to output windowed alignment files (used in conjunction with the -a option).
 
 
+# Memory
+
+If you are working on a large dataset and experiencing OutOfMemoryError, you can expand the amount of memory assigned to Java Virtual Machine using –Xmx switch. For instance, you should include –Xmx4096M right after -jar to make java use 4GB of memory then your Java command will look like:
+
+    java -jar -Xmx4096M  miniminer.jar [arguments]
+
+
+
 # An Example
 
 A sample input file, Sample.seq, is included within this distribution of miniMINER. The sample input includes 70 triosephosphate isomerase sequences. The alignment has a length of 306 positions, 166 of which are without gaps. The default usage for the files provided in this distribution, would be:
 
-    java -jar miniminer-1.2.0.jar -m -t Sample.seq
+    java -jar miniminer.jar -m -t Sample.seq
 
 * `-m` 	Creates the PM score file for trees, trees are built in memory. 
 * `-t`	Columns with more than 50% (default) gaps are ignored.
@@ -51,7 +44,7 @@ The output of which will be three files:
 
 # Alternate Usage
 
-    java -jar miniminer-1.2.0.jar -m -t10 Sample.seq
+    java -jar miniminer.jar -m -t10 Sample.seq
 
 
 * `-m`	Creates the PM score file for trees, trees are built in memory.
@@ -60,7 +53,7 @@ The output of which will be three files:
 The output is the same three files as above.
 
 
-    java -jar miniminer-1.2.0.jar -a -s -t0 -w10 Sample.seq
+    java -jar miniminer.jar -a -s -t0 -w10 Sample.seq
 
 
 * `-a`	Outputs all of the NJ trees in the current directory.
@@ -74,7 +67,7 @@ Sample.seq.xxx.seq – FASTA file for alignment window xxx (there are also 157 o
 Sample.seq.masked – The actual ‘masked’ alignment file that was considered by miniMINER.
 
 
-    java -jar miniminer-1.2.0.jar -n Sample.seq
+    java -jar miniminer.jar -n Sample.seq
 
 
 * `-n`	Creates the NJ tree files in a test folder, but nothing else is done. Meaning, in this application miniMINER is simply used as a NJ tree-building program.
